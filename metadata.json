@@ -1,0 +1,7 @@
+{
+  "name": "CineDirector AI",
+  "description": "An industrial-grade cinematic storyboard generator that uses AI to expand a single film still into a complete narrative sequence with perfect character and style consistency.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

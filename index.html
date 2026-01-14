@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineDirector AI - Industrial Storyboarding</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #e5e5e5;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass {
+            background: rgba(23, 23, 23, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .film-grain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.05;
+            background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+        }
+
+        /* Enhanced Print Media Query for PDF Export */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 1cm;
+            }
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #1a1a1a !important;
+                margin: 0;
+                padding: 0;
+            }
+            #root {
+                background: #ffffff !important;
+            }
+            main {
+                margin: 0 !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+            .glass {
+                background: #fdfdfd !important;
+                border: 1px solid #e2e8f0 !important;
+                backdrop-filter: none !important;
+                box-shadow: none !important;
+                color: #1a1a1a !important;
+            }
+            .text-amber-500 {
+                color: #92400e !important; /* Industrial Amber contrast */
+            }
+            .text-white\/50, .text-white\/60, .text-white\/80 {
+                color: #4b5563 !important; /* Gray-600 */
+            }
+            .bg-black\/40, .bg-black\/60, .bg-black\/50 {
+                background: #f1f5f9 !important; /* Slate-100 */
+                color: #000 !important;
+            }
+            .film-grain {
+                display: none !important;
+            }
+            header, .sticky {
+                position: relative !important;
+                border-bottom: 2px solid #eee !important;
+            }
+            .grid {
+                display: block !important;
+            }
+            .grid-cols-1, .md\:grid-cols-2, .lg\:grid-cols-3 {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr !important; /* 2x3 layout for A4 */
+                gap: 24pt !important;
+            }
+            .group {
+                page-break-inside: avoid;
+                break-inside: avoid;
+                margin-bottom: 12pt !important;
+                padding-bottom: 12pt !important;
+            }
+            img {
+                border: 1pt solid #ddd !important;
+                max-width: 100% !important;
+            }
+            h1, h2, h3, h4 {
+                color: #000 !important;
+            }
+            .aspect-\[16\/7\] {
+                height: auto !important;
+                aspect-ratio: 16/9 !important; /* Standardize for print */
+            }
+            /* Hidden inputs and redundant icons */
+            input, button:not(.print-visible) {
+                display: none !important;
+            }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+    <div class="film-grain"></div>
+</body>
+</html>
